@@ -69,7 +69,7 @@
           </button>
           <div class="product-info">
             <div><span class="product-category">{{ product.category }}</span><h3>{{ product.name }}</h3></div>
-            <div class="product-bottom"><span class="price">{% if product.price is not none %}R {{ '%.2f'|format(product.price) }}{% else %}Price on request{% endif %}<small class="stock-summary">{% set total_stock = product.sizes|sum(attribute='stock') %}{% if total_stock %}{{ total_stock }} in stock{% else %}Out of stock{% endif %}</small></span><button class="add-button" data-choose-size="{{ product.id }}" aria-label="Choose a size for {{ product.name }}" {% if not product.sizes|sum(attribute='stock') %}disabled{% endif %}>+</button></div>
+            <div class="product-bottom"><span class="price">{% if product.price is not none %}R {{ '%.2f'|format(product.price) }}{% else %}Price on request{% endif %}</span><button class="add-button" data-choose-size="{{ product.id }}" aria-label="Choose a size for {{ product.name }}">+</button></div>
           </div>
         </article>
         {% endfor %}
@@ -91,13 +91,13 @@
     </section>
   </main>
 
-  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">✿</span><span><strong>Little Angels</strong><small>CHILDREN'S BOUTIQUE</small></span></a><p>Little looks for big little adventures. © <span id="year"></span> Little Angels Boutique</p><a href="/admin/login">Shop admin</a></footer>
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">✿</span><span><strong>Little Angels</strong><small>CHILDREN'S BOUTIQUE</small></span></a><p>Little looks for big little adventures. © <span id="year"></span> Little Angels Boutique<small class="developer-credit">Website developed by Siphosethu Msengeni · <a href="mailto:msengenis@gmail.com">msengenis@gmail.com</a> · <a href="tel:+27642792260">064 279 2260</a></small></p><a href="/admin/login">Shop admin</a></footer>
 
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
   <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping basket" aria-hidden="true">
     <div class="drawer-header"><div><span class="eyebrow">YOUR LITTLE FINDS</span><h2>Your basket</h2></div><button id="close-cart" class="close-button" aria-label="Close basket">×</button></div>
     <div class="cart-items" id="cart-items"><p class="cart-empty">Your basket is waiting for something lovely ♡</p></div>
-    <div class="cart-footer"><div class="cart-total"><span>Items</span><strong id="cart-total">0</strong></div><p class="price-note">Final prices and availability will be confirmed by the boutique.</p><button class="primary-button full-button" id="checkout-button">Continue to order</button></div>
+    <div class="cart-footer"><div class="cart-total"><span>Items</span><strong id="cart-total">0</strong></div><p class="price-note">Final prices and availability will be confirmed by the boutique.</p><a class="whatsapp-button full-button" id="cart-whatsapp-order" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Send basket to WhatsApp ↗</a><button class="primary-button full-button" id="checkout-button">Continue to order</button></div>
   </aside>
 
   <div class="modal-backdrop product-modal-backdrop" id="product-modal">
@@ -115,7 +115,7 @@
         <div class="gallery-meta"><span class="price" id="gallery-price"></span><span id="gallery-position" aria-live="polite"></span></div>
         <div class="gallery-dots" id="gallery-dots" aria-label="Choose a photo"></div>
         <div class="gallery-thumbnails" id="gallery-thumbnails" aria-label="Product photos"></div>
-        <label class="gallery-size-label" for="gallery-size">Size and availability<select id="gallery-size"></select></label>
+        <label class="gallery-size-label" for="gallery-size">Choose a size<select id="gallery-size"></select></label>
         <button class="primary-button full-button" id="gallery-add" type="button">Add to basket</button>
       </div>
     </section>
@@ -144,7 +144,7 @@
   </div>
   <div class="toast" id="toast" role="status"></div>
   <script>
-    window.SHOP_PRODUCTS = {{ products|tojson }};
+    window.SHOP_PRODUCTS = {{ shop_products|tojson }};
     window.WHATSAPP_NUMBER = {{ whatsapp_number|tojson }};
   </script>
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>

@@ -21,6 +21,10 @@ function showToast(message){const t=$("toast");t.textContent=message;t.classList
 function renderCart(){
   const count=[...cart.values()].reduce((a,b)=>a+b,0);
   $("cart-count").textContent=count;$("cart-total").textContent=count;
+  const whatsappLink=$("cart-whatsapp-order");
+  const whatsappUrl=cart.size?whatsappOrderUrl():"";
+  whatsappLink.href=whatsappUrl||"#";
+  whatsappLink.setAttribute("aria-disabled",String(!whatsappUrl));
   const host=$("cart-items");
   if(!count){host.innerHTML='<p class="cart-empty">Your basket is waiting for something lovely ♡</p>';return;}
   host.innerHTML="";
@@ -29,7 +33,7 @@ function renderCart(){
     const p=products.find(x=>x.id===Number(id));if(!p)continue;
     const size=p.sizes.find(entry=>entry.name===sizeName);
     const row=document.createElement("div");row.className="cart-row";
-    row.innerHTML=`<img src="${imageUrl(p.images[0])}" alt=""><div class="cart-row-info"><strong>${escapeHtml(p.name)}</strong><small>Size ${escapeHtml(sizeName)} · ${money(p.price)}</small><div class="qty-controls"><button data-qty="${escapeHtml(key)}" data-change="-1">−</button><span>${qty}</span><button data-qty="${escapeHtml(key)}" data-change="1" ${!size||qty>=Math.min(size.stock,20)?"disabled":""}>+</button></div></div><button class="remove-item" data-remove="${escapeHtml(key)}" aria-label="Remove item">×</button>`;
+    row.innerHTML=`<img src="${imageUrl(p.images[0])}" alt=""><div class="cart-row-info"><strong>${escapeHtml(p.name)}</strong><small>Size ${escapeHtml(sizeName)} · ${money(p.price)}</small><div class="qty-controls"><button data-qty="${escapeHtml(key)}" data-change="-1">−</button><span>${qty}</span><button data-qty="${escapeHtml(key)}" data-change="1" ${qty>=20?"disabled":""}>+</button></div></div><button class="remove-item" data-remove="${escapeHtml(key)}" aria-label="Remove item">×</button>`;
     host.appendChild(row);
   }
 }
@@ -37,9 +41,9 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 function add(productId,sizeName){
   const product=products.find(item=>item.id===Number(productId));
   const size=product?.sizes.find(entry=>entry.name===sizeName);
-  if(!product||!size){showToast("Choose an available size first.");return;}
+  if(!product||!size){showToast("Choose a size first.");return;}
   const key=`${product.id}|${size.name}`,quantity=cart.get(key)||0;
-  if(quantity>=Math.min(size.stock,20)){showToast("There is no more stock available for that size in this order.");return;}
+  if(quantity>=20){showToast("You can add up to 20 of each size.");return;}
   cart.set(key,quantity+1);saveCart();showToast("Added to your basket ♡");
 }
 function openProduct(product){
@@ -50,11 +54,10 @@ function openProduct(product){
   $("gallery-description").textContent=product.description||"";
   $("gallery-price").textContent=money(product.price);
   const sizeSelect=$("gallery-size");
-  const firstInStock=product.sizes.findIndex(entry=>entry.stock>0);
-  sizeSelect.innerHTML=product.sizes.map((size,index)=>`<option value="${escapeHtml(size.name)}" ${size.stock<1?"disabled":""} ${index===(firstInStock<0?0:firstInStock)?"selected":""}>${escapeHtml(size.name)} — ${size.stock} in stock</option>`).join("");
+  sizeSelect.innerHTML=product.sizes.map((size,index)=>`<option value="${escapeHtml(size.name)}" ${index===0?"selected":""}>${escapeHtml(size.name)}</option>`).join("");
   if(!product.sizes.length)sizeSelect.innerHTML='<option value="">No sizes configured</option>';
   $("gallery-add").dataset.add=product.id;
-  $("gallery-add").disabled=!product.sizes.some(size=>size.stock>0);
+  $("gallery-add").disabled=!product.sizes.length;
   $("product-modal").classList.add("show");
   renderGallery();
 }
@@ -82,9 +85,16 @@ function closeProduct(){
 function openCart(){ $("cart-drawer").classList.add("open");$("drawer-backdrop").classList.add("show");$("cart-drawer").setAttribute("aria-hidden","false");}
 function closeCart(){ $("cart-drawer").classList.remove("open");$("drawer-backdrop").classList.remove("show");$("cart-drawer").setAttribute("aria-hidden","true");}
 function selectedItems(){return [...cart.entries()].map(([key,quantity])=>{const [id,size]=String(key).split("|");return {id:Number(id),size,quantity,product:products.find(p=>p.id===Number(id))};}).filter(x=>x.product);}
-function orderText(formData){
+function orderText(formData = null){
  const lines=selectedItems().map(x=>`• ${x.product.name} — size ${x.size} x ${x.quantity} (${money(x.product.price)})`);
- return `Hello Little Angels Boutique! I would like to place an order.\n\n${lines.join("\n")}\n\nName: ${formData.get("name")||""}\nPhone: ${formData.get("phone")||""}\nEmail: ${formData.get("email")||"Not provided"}\nCollection/delivery: ${formData.get("delivery")||""}\nAddress: ${formData.get("address")||"Not provided"}\nSize requests/notes: ${formData.get("notes")||"None"}\n\nPlease confirm availability and final prices.`;
+ const customerDetails=formData
+  ? `\n\nName: ${formData.get("name")||""}\nPhone: ${formData.get("phone")||""}\nEmail: ${formData.get("email")||"Not provided"}\nCollection/delivery: ${formData.get("delivery")||""}\nAddress: ${formData.get("address")||"Not provided"}\nSize requests/notes: ${formData.get("notes")||"None"}`
+  : "";
+ return `Hello Little Angels Boutique! I would like to place an order.\n\n${lines.join("\n")}${customerDetails}\n\nPlease confirm availability and final prices.`;
+}
+function whatsappOrderUrl(formData = null){
+ const number=String(window.WHATSAPP_NUMBER||"").replace(/\D/g,"");
+ return number?`https://wa.me/${number}?text=${encodeURIComponent(orderText(formData))}`:"";
 }
 function updateSummary(){
  const items=selectedItems();
@@ -93,7 +103,7 @@ function updateSummary(){
 document.addEventListener("click",e=>{
  const addBtn=e.target.closest("[data-add]");if(addBtn)add(addBtn.dataset.add,$("gallery-size").value);
  const choose=e.target.closest("[data-choose-size]");if(choose){const p=products.find(x=>x.id===Number(choose.dataset.chooseSize));if(p)openProduct(p);}
- const qty=e.target.closest("[data-qty]");if(qty){const key=qty.dataset.qty,next=(cart.get(key)||0)+Number(qty.dataset.change),[id,sizeName]=key.split("|"),size=products.find(x=>x.id===Number(id))?.sizes.find(entry=>entry.name===sizeName);if(next<=0)cart.delete(key);else if(size&&next<=Math.min(size.stock,20))cart.set(key,next);else showToast("There is no more stock available for that size in this order.");saveCart();}
+ const qty=e.target.closest("[data-qty]");if(qty){const key=qty.dataset.qty,next=(cart.get(key)||0)+Number(qty.dataset.change),[id,sizeName]=key.split("|"),size=products.find(x=>x.id===Number(id))?.sizes.find(entry=>entry.name===sizeName);if(next<=0)cart.delete(key);else if(size&&next<=20)cart.set(key,next);else showToast("You can add up to 20 of each size.");saveCart();}
  const remove=e.target.closest("[data-remove]");if(remove){cart.delete(remove.dataset.remove);saveCart();}
  const preview=e.target.closest("[data-preview]");if(preview){const p=products.find(x=>x.id===Number(preview.dataset.preview));if(p)openProduct(p);}
  const photo=e.target.closest("[data-gallery-index]");if(photo){activePhotoIndex=Number(photo.dataset.galleryIndex);renderGallery();}
@@ -117,6 +127,10 @@ document.addEventListener("keydown",e=>{
  if(e.key==="ArrowRight")changePhoto(1);
 });
 $("checkout-button").addEventListener("click",()=>{if(!cart.size){showToast("Add a style to your basket first.");return;}closeCart();updateSummary();$("checkout-modal").classList.add("show");});
+$("cart-whatsapp-order").addEventListener("click",e=>{
+ if(!cart.size){e.preventDefault();showToast("Add a style to your basket first.");}
+ else if(!$("cart-whatsapp-order").href.startsWith("https://wa.me/")){e.preventDefault();showToast("The shop's WhatsApp number is not configured yet.");}
+});
 $("close-checkout").addEventListener("click",()=>$("checkout-modal").classList.remove("show"));
 $("checkout-modal").addEventListener("click",e=>{if(e.target===$("checkout-modal"))$("checkout-modal").classList.remove("show");});
 $("product-search").addEventListener("input",filterProducts);$("category-filter").addEventListener("change",filterProducts);
@@ -141,9 +155,16 @@ $("whatsapp-order").addEventListener("click",()=>{
  if(!cart.size){$("form-message").textContent="Your basket is empty.";return;}
  const number=window.WHATSAPP_NUMBER||"";
  if(!number){$("form-message").textContent="WhatsApp ordering is ready, but the shop's WhatsApp number has not been configured yet. Please add it in the .env file and restart the app.";return;}
- const data=new FormData($("order-form"));const url=`https://wa.me/${number}?text=${encodeURIComponent(orderText(data))}`;window.open(url,"_blank","noopener");
+ sendWhatsAppOrder(new FormData($("order-form")));
 });
+function sendWhatsAppOrder(formData = null){
+ if(!cart.size){showToast("Add a style to your basket first.");return;}
+ const url=whatsappOrderUrl(formData);
+ if(!url){showToast("The shop's WhatsApp number is not configured yet.");return;}
+ window.open(url,"_blank","noopener,noreferrer");
+}
 const contact=$("contact-whatsapp");
-if(window.WHATSAPP_NUMBER){contact.href=`https://wa.me/${window.WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Little Angels Boutique! I would like to make an enquiry.")}`;}
+const whatsappNumber=String(window.WHATSAPP_NUMBER||"").replace(/\D/g,"");
+if(whatsappNumber){contact.href=`https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello Little Angels Boutique! I would like to make an enquiry.")}`;}
 else{contact.addEventListener("click",e=>{e.preventDefault();showToast("The shop WhatsApp number still needs to be added.");});}
 $("year").textContent=new Date().getFullYear();renderCart();

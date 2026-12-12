@@ -4,8 +4,18 @@
     "name": "White Floral Collar Dress",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/style-01.jpeg", "cartoon/style-09.jpeg", "cartoon/style-20.jpeg", "cartoon/style-28.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 5
+      }
+    ],
+    "images": [
+      "cartoon/style-01.jpeg",
+      "cartoon/style-09.jpeg",
+      "cartoon/style-20.jpeg",
+      "cartoon/style-28.jpeg"
+    ],
     "description": "A white dress with a floral collar."
   },
   {
@@ -13,8 +23,21 @@
     "name": "Floral Graphic Tee & Trousers",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/style-02.jpeg", "cartoon/style-11.jpeg", "cartoon/style-15.jpeg", "cartoon/style-24.jpeg", "cartoon/style-25.jpeg", "cartoon/new-white-graphic-tee-trousers-back.jpeg", "cartoon/new-white-graphic-tee-trousers-front.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 6
+      }
+    ],
+    "images": [
+      "cartoon/style-02.jpeg",
+      "cartoon/style-11.jpeg",
+      "cartoon/style-15.jpeg",
+      "cartoon/style-24.jpeg",
+      "cartoon/style-25.jpeg",
+      "cartoon/new-white-graphic-tee-trousers-back.jpeg",
+      "cartoon/new-white-graphic-tee-trousers-front.jpeg"
+    ],
     "description": "A graphic tee paired with patterned trousers."
   },
   {
@@ -22,8 +45,17 @@
     "name": "White Top & Yellow Trousers",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/style-03.jpeg", "cartoon/style-07.jpeg", "cartoon/style-14.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 0
+      }
+    ],
+    "images": [
+      "cartoon/style-03.jpeg",
+      "cartoon/style-07.jpeg",
+      "cartoon/style-14.jpeg"
+    ],
     "description": "A white top paired with yellow trousers."
   },
   {
@@ -31,8 +63,18 @@
     "name": "Pink Collared Dress",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/style-04.jpeg", "cartoon/style-19.jpeg", "cartoon/style-26.jpeg", "cartoon/new-pink-collared-dress-flatlay.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 9
+      }
+    ],
+    "images": [
+      "cartoon/style-04.jpeg",
+      "cartoon/style-19.jpeg",
+      "cartoon/style-26.jpeg",
+      "cartoon/new-pink-collared-dress-flatlay.jpeg"
+    ],
     "description": "A sleeveless pink collared dress."
   },
   {
@@ -40,8 +82,20 @@
     "name": "Blue Sleeveless Dress",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/style-05.jpeg", "cartoon/style-08.jpeg", "cartoon/style-12.jpeg", "cartoon/style-22.jpeg", "cartoon/style-29.jpeg", "cartoon/new-blue-sleeveless-dress-detail.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 0
+      }
+    ],
+    "images": [
+      "cartoon/style-05.jpeg",
+      "cartoon/style-08.jpeg",
+      "cartoon/style-12.jpeg",
+      "cartoon/style-22.jpeg",
+      "cartoon/style-29.jpeg",
+      "cartoon/new-blue-sleeveless-dress-detail.jpeg"
+    ],
     "description": "A light blue sleeveless dress."
   },
   {
@@ -49,8 +103,21 @@
     "name": "Pink Embroidered Waist Dress",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/style-06.jpeg", "cartoon/style-13.jpeg", "cartoon/style-16.jpeg", "cartoon/style-18.jpeg", "cartoon/style-21.jpeg", "cartoon/style-27.jpeg", "cartoon/new-pink-embroidered-waist-dress.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 0
+      }
+    ],
+    "images": [
+      "cartoon/style-06.jpeg",
+      "cartoon/style-13.jpeg",
+      "cartoon/style-16.jpeg",
+      "cartoon/style-18.jpeg",
+      "cartoon/style-21.jpeg",
+      "cartoon/style-27.jpeg",
+      "cartoon/new-pink-embroidered-waist-dress.jpeg"
+    ],
     "description": "A pink dress with a decorative waist panel."
   },
   {
@@ -58,8 +125,17 @@
     "name": "Cream Vest & Trousers",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/style-10.jpeg", "cartoon/style-17.jpeg", "cartoon/style-23.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 0
+      }
+    ],
+    "images": [
+      "cartoon/style-10.jpeg",
+      "cartoon/style-17.jpeg",
+      "cartoon/style-23.jpeg"
+    ],
     "description": "A cream vest and matching trousers."
   },
   {
@@ -67,8 +143,15 @@
     "name": "Yellow Floral Dress",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/new-yellow-floral-dress.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 0
+      }
+    ],
+    "images": [
+      "cartoon/new-yellow-floral-dress.jpeg"
+    ],
     "description": "A soft yellow dress with delicate floral details."
   },
   {
@@ -76,8 +159,15 @@
     "name": "Floral Tee & Brown Shorts",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/new-floral-tee-brown-shorts.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 0
+      }
+    ],
+    "images": [
+      "cartoon/new-floral-tee-brown-shorts.jpeg"
+    ],
     "description": "A floral graphic tee paired with brown shorts."
   },
   {
@@ -85,8 +175,15 @@
     "name": "Ivory Lace Top & Trousers",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/new-ivory-lace-top-trousers.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 0
+      }
+    ],
+    "images": [
+      "cartoon/new-ivory-lace-top-trousers.jpeg"
+    ],
     "description": "A light ivory top and matching trousers.",
     "review_note": "Manual review: compare with the separate Ivory Blouse & Trousers listing before combining."
   },
@@ -95,8 +192,15 @@
     "name": "White Blouse & Blue Shorts",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/new-white-blouse-blue-shorts.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 0
+      }
+    ],
+    "images": [
+      "cartoon/new-white-blouse-blue-shorts.jpeg"
+    ],
     "description": "A breezy white blouse paired with blue shorts."
   },
   {
@@ -104,8 +208,15 @@
     "name": "Graphic Tee & Brown Skirt",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/new-graphic-tee-brown-skirt.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 0
+      }
+    ],
+    "images": [
+      "cartoon/new-graphic-tee-brown-skirt.jpeg"
+    ],
     "description": "A playful graphic tee with a brown skirt."
   },
   {
@@ -113,8 +224,15 @@
     "name": "Ivory Blouse & Trousers",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/new-ivory-blouse-trousers-hat.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 0
+      }
+    ],
+    "images": [
+      "cartoon/new-ivory-blouse-trousers-hat.jpeg"
+    ],
     "description": "A light blouse and trousers styled with a sun hat.",
     "review_note": "Manual review: compare with the separate Ivory Lace Top & Trousers listing before combining."
   },
@@ -123,8 +241,15 @@
     "name": "Pink Printed Dress",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/new-pink-printed-dress.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 0
+      }
+    ],
+    "images": [
+      "cartoon/new-pink-printed-dress.jpeg"
+    ],
     "description": "A soft pink dress with sweet embroidered details."
   },
   {
@@ -132,8 +257,15 @@
     "name": "White Tiered Lace Dress",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/new-white-tiered-lace-dress.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 0
+      }
+    ],
+    "images": [
+      "cartoon/new-white-tiered-lace-dress.jpeg"
+    ],
     "description": "A white tiered dress with delicate lace trim."
   },
   {
@@ -141,8 +273,15 @@
     "name": "Ivory Top & Olive Trousers",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/new-ivory-top-olive-trousers.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 0
+      }
+    ],
+    "images": [
+      "cartoon/new-ivory-top-olive-trousers.jpeg"
+    ],
     "description": "An ivory top paired with olive trousers."
   },
   {
@@ -150,8 +289,15 @@
     "name": "Red Cardigan & Gingham Dress",
     "category": "Kidswear",
     "price": null,
-    "sizes": [{"name": "One size", "stock": 0}],
-    "images": ["cartoon/new-red-cardigan-gingham-dress.jpeg"],
+    "sizes": [
+      {
+        "name": "One size",
+        "stock": 0
+      }
+    ],
+    "images": [
+      "cartoon/new-red-cardigan-gingham-dress.jpeg"
+    ],
     "description": "A red cardigan layered over a gingham dress."
   }
 ]
