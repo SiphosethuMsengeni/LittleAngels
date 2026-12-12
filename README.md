@@ -1,16 +1,16 @@
 # Little Angels Boutique
 
-A children's clothing boutique web application built with Python Flask, HTML, CSS and JavaScript. The 29 original photos are preserved in `static/images/`; the catalogue also includes 15 additional photos.
+A children's clothing boutique web application built with Python Flask, HTML, CSS and JavaScript. The catalogue includes 29 original styles and 15 additional photos.
 
 ## Features
 - Responsive boutique storefront and searchable product gallery
 - 17 product listings using all 44 clothing photographs, with related views grouped into one item
 - Admin product create, view, update and delete
 - Product photo uploads and size-by-size stock management
-- Size selection and stock-aware shopping basket
+- Size selection and quantity-based shopping basket
 - Shopping basket saved in the customer's browser
 - Website order form; local orders use `orders.jsonl`, while hosted orders and stock use Supabase
-- WhatsApp order message generator
+- Direct WhatsApp basket link with product sizes and quantities
 - Admin area to edit product names, categories and prices and view website orders
 
 ## Run locally
@@ -28,17 +28,17 @@ A children's clothing boutique web application built with Python Flask, HTML, CS
 ```powershell
 $env:SECRET_KEY="your-long-random-secret"
 $env:ADMIN_PIN="your-private-pin"
-$env:WHATSAPP_NUMBER="27xxxxxxxxx"
+$env:WHATSAPP_NUMBER="27731762998"
 python app.py
 ```
 
 ### Admin
 Open `http://127.0.0.1:5000/admin/login`. The development default PIN is `1234`; change `ADMIN_PIN` before using the site beyond local testing. Use **Product inventory** to adjust item details, photos, sizes, and stock, or **Add a product** to create a new listing. New uploads accept JPG, PNG, and WebP files up to the request size limit. Photo removal unlinks a photo from the product but keeps the file on disk.
 
-The supplied products start with zero stock because the actual quantities and sizes were not provided. Enter the boutique's real sizes and quantities in the admin before taking orders. Products with stock set to zero are shown as out of stock and cannot be added to the basket. Website orders reserve the ordered quantities immediately; update stock manually if an order is later cancelled.
+The supplied products start with zero stock because the actual quantities and sizes were not provided. Stock counts are private to the admin: customers can add any listed size to the basket and send the requested quantities to WhatsApp, where the boutique confirms availability. Website orders submitted through the checkout form still reserve stock immediately; update stock manually if an order is later cancelled.
 
 ## Before going live
-- Add the boutique's real WhatsApp number in international digits-only format (South Africa starts with `27`).
+- The WhatsApp contact is configured as `27731762998` (South Africa international format). The basket link opens a prefilled message; the customer reviews and sends it from WhatsApp.
 - Update product names, categories and prices at `/admin`.
 - Replace the development secret and admin PIN with private values.
 - Use HTTPS, secure secret management and regular backups.
@@ -64,4 +64,4 @@ Vercel Functions do not provide a persistent writable filesystem. The JSON-file 
 Until Supabase is configured, the admin page displays a warning and catalog, stock, photo, and order writes are disabled on Vercel rather than appearing to save to temporary files.
 
 ## Product photo note
-The original 29 photos are preserved unchanged. The additional 15 uploaded photos are included as separate styles or grouped with matching existing products; two visually similar white outfit listings are flagged for manual review in the admin. The catalogue contains 17 products and 44 product photos. Model photos shown in the catalogue use cartoonized face copies, including the homepage hero; the original files remain untouched. Additional photos uploaded from the admin area are stored locally under `static/uploads/` or in Supabase Storage when hosted with `STORAGE_BACKEND=supabase`.
+The 29 original photos and 15 additional photos are included as separate styles or grouped with matching existing products; two visually similar white outfit listings are flagged for manual review in the admin. The catalogue contains 17 products and 44 product photos. Faces in current model photos are blurred in both the static image files and storefront copies, including the homepage hero. Additional photos uploaded from the admin area are stored locally under `static/uploads/` or in Supabase Storage when hosted with `STORAGE_BACKEND=supabase`.

@@ -52,7 +52,7 @@ catalog_lock = threading.RLock()
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-before-deployment")
 app.config["SHOP_NAME"] = "Little Angels Boutique"
-app.config["WHATSAPP_NUMBER"] = os.environ.get("WHATSAPP_NUMBER", "")  # international digits, no + or spaces
+app.config["WHATSAPP_NUMBER"] = os.environ.get("WHATSAPP_NUMBER", "27731762998")  # international digits, no + or spaces
 app.config["ADMIN_PIN"] = os.environ.get("ADMIN_PIN", "1234")
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
 
@@ -328,9 +328,18 @@ def admin_required(view):
 
 @app.route("/")
 def home():
+    products = load_products()
+    shop_products = [
+        {
+            **product,
+            "sizes": [{"name": size["name"]} for size in product.get("sizes", [])],
+        }
+        for product in products
+    ]
     return render_template(
         "index.html",
-        products=load_products(),
+        products=products,
+        shop_products=shop_products,
         shop_name=app.config["SHOP_NAME"],
         whatsapp_number=app.config["WHATSAPP_NUMBER"]
     )
